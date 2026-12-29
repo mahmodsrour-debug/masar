@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مسار للسائق</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px sans-serif;background:#fff;color:#000}body{display:flex;flex-direction:column;border-inline:3px solid #000;max-width:430px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;font-weight:bold;font-size:17px}
+#map{flex:1;min-height:160px;margin:10px 16px;border:2.5px solid #000;background:#fff}
+#map.chalk{background:#000}.chalk .leaflet-tile-pane,.chalk .leaflet-sketch-pane{filter:grayscale(1) invert(1) contrast(1.3)}
+#card{padding:0 16px calc(env(safe-area-inset-bottom) + 12px)}
+.b{border:2.5px solid #000;padding:10px 12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;background:#000;color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.r{display:flex;gap:10px}button{flex:1;height:46px;background:#000;color:#fff;border:2.5px solid #000;font:bold 15px sans-serif}button.o{background:#fff;color:#000}
+header button{flex:none;height:36px;padding:0 12px;font-size:13px}small{display:block;color:#555}</style></head><body>
+<header><span>مسار للسائق</span><button class="o" id="mode">خريطة عادية</button><button class="o" id="me">موقعي</button></header>
+<div id="map" class="chalk"></div><div id="card"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),HOMS=[34.7324,36.7137];
+if(!window.L){$('card').textContent='ما حمّلت مكتبة الخريطة، تأكد من الإنترنت';throw 0}
+const map=L.map('map',{zoomControl:true}).setView(HOMS,15);map.attributionControl.setPrefix(false);
+// خريطة مرسومة احتياطية: بتبين إذا الخريطة الحقيقية ما حمّلت
+map.createPane('sketch').style.zIndex=150;
+for(let i=-8;i<=8;i++){const d=i*.0025,o={pane:'sketch',color:'#999',weight:i%3?2:6,interactive:false};
+ L.polyline([[HOMS[0]+d,HOMS[1]-.025],[HOMS[0]+d*1.15,HOMS[1]+.025]],o).addTo(map);
+ L.polyline([[HOMS[0]-.022,HOMS[1]+d*1.2],[HOMS[0]+.022,HOMS[1]+d]],o).addTo(map)}
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© OpenStreetMap'}).addTo(map);
+let pos=HOMS,real=false,meDot,pin,line,ac,state='wait',trip;
+const note=()=>real?'':'<small>موقعك تجريبي (وسط حمص)</small>';
+function setMe(p){pos=p;meDot?meDot.setLatLng(p):meDot=L.circleMarker(p,{radius:10,color:'#06f',weight:5,fillOpacity:1}).addTo(map)}
+setMe(HOMS);
+function locate(){if(!navigator.geolocation||!isSecureContext)return;
+ navigator.geolocation.getCurrentPosition(g=>{real=true;setMe([g.coords.latitude,g.coords.longitude]);map.setView(pos,17);if(state==='ask'||state==='wait')ask()},()=>{},{enableHighAccuracy:true,timeout:15000})}
+const beep=()=>{if(!ac)return;[660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.2;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})};
+addEventListener('pointerdown',()=>{const C=window.AudioContext||window.webkitAudioContext;if(C){ac??=new C;ac.resume()}});
+async function road(a,b){line&&line.remove();let pts=[a,[a[0],b[1]],b];
+ try{const j=await(await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`)).json();pts=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])}catch(e){}
+ line=L.polyline(pts,{color:'#f33',weight:6}).addTo(map);map.fitBounds(line.getBounds(),{padding:[30,30]})}
+const mark=p=>{pin&&pin.remove();pin=L.circleMarker(p,{radius:11,color:'#f33',weight:5,fillOpacity:1}).addTo(map)};
+const who=()=>`<div class="b"><div class="av">م</div><span><b>محمد أحمد الخالد</b> ★ 4.8<small>زبون وهمي، الصورة اختيارية</small></span></div>`;
+function card(h,btns){$('card').innerHTML=h+'<div class="r">'+btns.map((b,i)=>`<button id="b${i}" class="${i?'o':''}">${b[0]}</button>`).join('')+'</div>';btns.forEach((b,i)=>$('b'+i).onclick=b[1]);map.invalidateSize()}
+function ask(){state='ask';line&&line.remove();
+ const rider=[pos[0]+.006,pos[1]+.005],dest=[pos[0]+.022,pos[1]-.012];
+ const km=3.2,min=10,price=Math.round(Math.max(150,60+40*km+2*min));trip={rider,dest,price,km,min};mark(rider);beep();
+ card(`${who()}<div class="b"><span><b>طلب جديد: ${price} ل.س</b><small>الرحلة حوالي ${km} كم، ${min} دقايق. صافيك ${price-Math.round(price*.1)} بعد 10%</small>${note()}</span></div>`,[['قبول الطلب',accept],['رفض',wait]]);map.fitBounds([pos,rider],{padding:[50,50],animate:false})}
+function wait(){state='wait';pin&&pin.remove();line&&line.remove();card('<div class="b">ناطرين طلب…</div>',[]);setTimeout(()=>{if(state==='wait')ask()},4000)}
+function accept(){state='go';road(pos,trip.rider);card(who()+'<div class="b">رايح تاخد الزبون</div>',[['وصلت',start],['إلغاء',wait]])}
+function start(){card(who()+'<div class="b">ناطر الزبون يركب</div>',[['بلّش الرحلة',ride]])}
+function ride(){mark(trip.dest);road(trip.rider,trip.dest);card('<div class="b">الرحلة ماشية</div>',[['أنهيت الرحلة',done]])}
+function done(){const c=Math.round(trip.price*.1);card(`<div class="b"><span><b>خد من الزبون ${trip.price} ل.س</b><small>عمولة مسار ${c}، صافيك ${trip.price-c}</small></span></div>`,[['طلب جديد',wait]])}
+$('mode').onclick=()=>$('mode').textContent=$('map').classList.toggle('chalk')?'خريطة عادية':'طباشير';
+$('me').onclick=()=>{map.setView(pos,17);locate()};
+wait();locate();
+</script></body></html>

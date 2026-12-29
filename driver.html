@@ -1,51 +1,98 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مسار للسائق</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="data:image/png;base64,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"><title>مسار للسائق</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font:15px sans-serif;background:#fff;color:#000}body{display:flex;flex-direction:column;border-inline:3px solid #000;max-width:430px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;font-weight:bold;font-size:17px}
-#map{flex:1;min-height:160px;margin:10px 16px;border:2.5px solid #000;background:#fff}
-#map.chalk{background:#000}.chalk .leaflet-tile-pane,.chalk .leaflet-sketch-pane{filter:grayscale(1) invert(1) contrast(1.3)}
-#card{padding:0 16px calc(env(safe-area-inset-bottom) + 12px)}
-.b{border:2.5px solid #000;padding:10px 12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
-.av{width:46px;height:46px;background:#000;color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
-.r{display:flex;gap:10px}button{flex:1;height:46px;background:#000;color:#fff;border:2.5px solid #000;font:bold 15px sans-serif}button.o{background:#fff;color:#000}
-header button{flex:none;height:36px;padding:0 12px;font-size:13px}small{display:block;color:#555}</style></head><body>
-<header><span>مسار للسائق</span><button class="o" id="mode">خريطة عادية</button><button class="o" id="me">موقعي</button></header>
-<div id="map" class="chalk"></div><div id="card"></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Playpen+Sans+Arabic:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#fff;color:#000;font:15px/1.5 'IBM Plex Sans Arabic',sans-serif}
+body{display:flex;flex-direction:column;max-width:430px;margin:auto;border-inline:3px solid #000}
+header{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+header img{width:40px;height:40px}h1,h2,.go{font-family:'Playpen Sans Arabic',sans-serif}h1{font-size:18px;flex:1}h2{font-size:20px}
+#fr{flex:1;min-height:150px;margin:10px 16px;border:2.5px solid #000;position:relative}#map{position:absolute;inset:0;z-index:0}
+.chalk{background:#000}.chalk .leaflet-tile{filter:grayscale(1) invert(1) contrast(1.3)}
+#s{padding:0 16px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;gap:9px;max-height:60%;overflow:auto}#s>*{flex:none}
+button,input,.b,a.btn{font:inherit;color:#000;background:#fff;border:2.5px solid #000;border-radius:2px 5px 1px 4px;min-height:44px;padding:6px 12px}
+a.btn{text-decoration:none;text-align:center;display:block}input{width:100%;font-size:16px}
+.go{background:#000;color:#fff;font-size:17px;min-height:52px}button:active{opacity:.6}
+.row{display:flex;gap:9px}.row>*{flex:1}.b{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right}
+small{display:block;font-size:12px;color:#555}.on{border-width:5px}#net{font-size:12px}
+#lg{position:fixed;inset:0;max-width:430px;margin:auto;background:#fff;z-index:2000;padding:calc(env(safe-area-inset-top) + 40px) 20px;display:flex;flex-direction:column;gap:12px}#lg[hidden]{display:none}
+#lg img{width:96px;height:96px;margin:auto}
+</style></head><body>
+<header><img src="data:image/png;base64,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" alt=""><h1 id="t">مسار للسائق</h1><span id="net">○ عم نتصل</span><button id="me" aria-label="موقعي">◎</button><button id="mn" aria-label="القائمة">☰</button></header>
+<div id="fr"><div id="map" class="chalk"></div></div><main id="s"></main><div id="lg" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const $=i=>document.getElementById(i),HOMS=[34.7324,36.7137];
-if(!window.L){$('card').textContent='ما حمّلت مكتبة الخريطة، تأكد من الإنترنت';throw 0}
-const map=L.map('map',{zoomControl:true}).setView(HOMS,15);map.attributionControl.setPrefix(false);
-// خريطة مرسومة احتياطية: بتبين إذا الخريطة الحقيقية ما حمّلت
-map.createPane('sketch').style.zIndex=150;
-for(let i=-8;i<=8;i++){const d=i*.0025,o={pane:'sketch',color:'#999',weight:i%3?2:6,interactive:false};
- L.polyline([[HOMS[0]+d,HOMS[1]-.025],[HOMS[0]+d*1.15,HOMS[1]+.025]],o).addTo(map);
- L.polyline([[HOMS[0]-.022,HOMS[1]+d*1.2],[HOMS[0]+.022,HOMS[1]+d]],o).addTo(map)}
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© OpenStreetMap'}).addTo(map);
-let pos=HOMS,real=false,meDot,pin,line,ac,state='wait',trip;
-const note=()=>real?'':'<small>موقعك تجريبي (وسط حمص)</small>';
-function setMe(p){pos=p;meDot?meDot.setLatLng(p):meDot=L.circleMarker(p,{radius:10,color:'#06f',weight:5,fillOpacity:1}).addTo(map)}
-setMe(HOMS);
-function locate(){if(!navigator.geolocation||!isSecureContext)return;
- navigator.geolocation.getCurrentPosition(g=>{real=true;setMe([g.coords.latitude,g.coords.longitude]);map.setView(pos,17);if(state==='ask'||state==='wait')ask()},()=>{},{enableHighAccuracy:true,timeout:15000})}
-const beep=()=>{if(!ac)return;[660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.2;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})};
-addEventListener('pointerdown',()=>{const C=window.AudioContext||window.webkitAudioContext;if(C){ac??=new C;ac.resume()}});
-async function road(a,b){line&&line.remove();let pts=[a,[a[0],b[1]],b];
- try{const j=await(await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`)).json();pts=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])}catch(e){}
- line=L.polyline(pts,{color:'#f33',weight:6}).addTo(map);map.fitBounds(line.getBounds(),{padding:[30,30]})}
-const mark=p=>{pin&&pin.remove();pin=L.circleMarker(p,{radius:11,color:'#f33',weight:5,fillOpacity:1}).addTo(map)};
-const who=()=>`<div class="b"><div class="av">م</div><span><b>محمد أحمد الخالد</b> ★ 4.8<small>زبون وهمي، الصورة اختيارية</small></span></div>`;
-function card(h,btns){$('card').innerHTML=h+'<div class="r">'+btns.map((b,i)=>`<button id="b${i}" class="${i?'o':''}">${b[0]}</button>`).join('')+'</div>';btns.forEach((b,i)=>$('b'+i).onclick=b[1]);map.invalidateSize()}
-function ask(){state='ask';line&&line.remove();
- const rider=[pos[0]+.006,pos[1]+.005],dest=[pos[0]+.022,pos[1]-.012];
- const km=3.2,min=10,price=Math.round(Math.max(150,60+40*km+2*min));trip={rider,dest,price,km,min};mark(rider);beep();
- card(`${who()}<div class="b"><span><b>طلب جديد: ${price} ل.س</b><small>الرحلة حوالي ${km} كم، ${min} دقايق. صافيك ${price-Math.round(price*.1)} بعد 10%</small>${note()}</span></div>`,[['قبول الطلب',accept],['رفض',wait]]);map.fitBounds([pos,rider],{padding:[50,50],animate:false})}
-function wait(){state='wait';pin&&pin.remove();line&&line.remove();card('<div class="b">ناطرين طلب…</div>',[]);setTimeout(()=>{if(state==='wait')ask()},4000)}
-function accept(){state='go';road(pos,trip.rider);card(who()+'<div class="b">رايح تاخد الزبون</div>',[['وصلت',start],['إلغاء',wait]])}
-function start(){card(who()+'<div class="b">ناطر الزبون يركب</div>',[['بلّش الرحلة',ride]])}
-function ride(){mark(trip.dest);road(trip.rider,trip.dest);card('<div class="b">الرحلة ماشية</div>',[['أنهيت الرحلة',done]])}
-function done(){const c=Math.round(trip.price*.1);card(`<div class="b"><span><b>خد من الزبون ${trip.price} ل.س</b><small>عمولة مسار ${c}، صافيك ${trip.price-c}</small></span></div>`,[['طلب جديد',wait]])}
-$('mode').onclick=()=>$('mode').textContent=$('map').classList.toggle('chalk')?'خريطة عادية':'طباشير';
-$('me').onclick=()=>{map.setView(pos,17);locate()};
-wait();locate();
+const $=i=>document.getElementById(i),PRE='masar-hm-k39x7q/',HOMS=[34.7324,36.7137];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},keep=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
+const map=L.map('map').setView(HOMS,14);map.attributionControl.setPrefix(false);
+// من ملف محلي ما بينبعت عنوان الموقع، فمنستخدم مزود تاني
+if(location.protocol.startsWith('http'))L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'© OpenStreetMap'}).addTo(map);
+else L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'}).addTo(map);
+new ResizeObserver(()=>map.invalidateSize()).observe($('fr'));
+const layers={};
+function mark(k,p,type){if(!p){layers[k]?.remove();delete layers[k];return}
+ if(layers[k])return layers[k].setLatLng(p);
+ const h={me:'<div style="width:18px;height:18px;border-radius:50%;background:#06f;border:3px solid #fff"></div>',
+ pin:'<div style="width:20px;height:20px;background:#f33;border:3px solid #fff"></div>',
+ car:'<svg width="40" height="26" viewBox="-20 -13 40 26"><path d="M-9-12h6v24h-6zM5-12h6v24H5z"/><path d="M-18-8L11-10L19-5V5L11 10L-18 8Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3-7L10-5V5L3 7ZM-13-6h5v12h-5z"/></svg>'}[type];
+ layers[k]=L.marker(p,{icon:L.divIcon({className:'',html:h,iconSize:type==='car'?[40,26]:[20,20]})}).addTo(map)}
+let line,routeId=0;
+function clearRoute(){routeId++;line?.remove()}
+async function road(a,b){clearRoute();const id=routeId;let km=map.distance(a,b)*1.35/1000,pts=[a,b],min=km*3;
+ try{const r=(await(await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`)).json()).routes[0];
+  km=r.distance/1000;min=r.duration/60;pts=r.geometry.coordinates.map(c=>[c[1],c[0]])}catch(e){}
+ if(id!==routeId)return null;line=L.polyline(pts,{color:'#f33',weight:6}).addTo(map);map.fitBounds(line.getBounds(),{padding:[30,30]});
+ return{km:Math.round(km*10)/10,min:Math.ceil(min)}}
+let ac;addEventListener('pointerdown',()=>{const C=window.AudioContext||window.webkitAudioContext;if(C){ac??=new C;ac.resume()}});
+function beep(...f){if(!ac)return;f.forEach((n,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.frequency.value=n;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}
+// الربط بين الموبايلين
+const net=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{reconnectPeriod:3000});
+const send=(t,o,retain=true)=>net.publish(PRE+t,o?JSON.stringify(o):'',{retain,qos:1});
+const sub=t=>net.subscribe(PRE+t,{qos:1});
+net.on('connect',()=>$('net').textContent='● متصل');net.on('close',()=>$('net').textContent='○ غير متصل');
+function listen(fn){net.on('message',(t,m)=>{let o=null;try{if(m.length)o=JSON.parse(m.toString())}catch(e){return}const[k,id]=t.slice(PRE.length).split('/');fn(k,id,o)})}
+function login(key,fields,done){const u=load(key);if(u)return done(u);const p=$('lg');p.hidden=false;
+ p.innerHTML=`<img src="${document.querySelector('header img').src}" alt=""><h2>أهلاً بمسار</h2><small>خطّين، ومنوصّلك.</small>`+fields.map(f=>`<input id="f_${f[0]}" placeholder="${f[1]}" type="${f[0]==='phone'?'tel':'text'}">`).join('')+'<small id="er"></small><button class="go" id="ok">دخول</button>';
+ $('ok').onclick=()=>{const v={};for(const f of fields)v[f[0]]=$('f_'+f[0]).value.trim();
+  v.phone=v.phone.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'');
+  if(Object.values(v).some(x=>!x))return $('er').textContent='عبّي كل الخانات';
+  if(!/^09\d{8}$/.test(v.phone))return $('er').textContent='الرقم 10 أرقام ويبلش بـ09';
+  keep(key,v);p.hidden=true;done(v)}}
+function gps(cb,err){if(!navigator.geolocation)return err();navigator.geolocation.watchPosition(g=>cb([g.coords.latitude,g.coords.longitude]),err,{enableHighAccuracy:true,maximumAge:2000})}
+const tel=p=>`<a class="btn" href="tel:${String(p).replace(/\D/g,'')}">اتصال</a>`;
+let U,pos=null,job=load('md_job'),follow=true,sel=null;const open={},skip=new Set();
+const view=h=>$('s').innerHTML=h;
+const fresh=r=>r.status==='open'&&Date.now()-r.t<9e5&&!skip.has(r.id);
+function idle(){job=null;keep('md_job',null);sel=null;clearRoute();mark('pin');render()}
+function render(){if(job)return;const r=Object.values(open).find(fresh);
+ if(!r){if(sel!=='none'){sel='none';clearRoute();mark('pin');view('<h2>ناطرين طلب…</h2><small>خلّي الصفحة مفتوحة والشاشة شغالة</small>')}return}
+ if(sel===r.id)return;sel=r.id;beep(660,880,660);mark('pin',r.from,'pin');map.setView(r.from,16);
+ view(`<h2>طلب جديد: ${+r.price} ل.س</h2><div class="b"><span><b>${esc(r.name)}</b><small>من ${esc(r.fromName)}<br>إلى ${esc(r.toName)}<br>${+r.km} كم، ${+r.min} دقيقة، ${esc(r.car)}</small></span></div>
+ <div class="row"><button class="go" id="a">قبول الطلب</button><button id="n">رفض</button></div>`);
+ $('n').onclick=()=>{skip.add(r.id);render()};
+ $('a').onclick=()=>{if(!pos)return alert('لازم تفعّل موقعك أولاً');job={...r,status:'accepted'};keep('md_job',job);delete open[r.id];send('req/'+r.id,null);update();sub('ride/'+r.id);active()}}
+function update(){send('ride/'+job.id,{status:job.status,driver:U});pos&&send('loc/'+job.id,{p:pos},false)}
+function active(){const s=job.status,cash=job.price-job.used;
+ const[title,label,next]={accepted:['رايح تاخد الزبون','وصلت','arrived'],arrived:['ناطر الزبون','بلّش الرحلة','started'],started:['الرحلة ماشية','أنهيت الرحلة','done'],done:['خلصت الرحلة','طلب جديد']}[s];
+ const target=s==='started'?job.to:job.from;
+ if(s!=='done'){mark('pin',target,'pin');pos&&s!=='arrived'&&road(pos,target).then(()=>{follow&&pos&&map.setView(pos,17)})}
+ view(`<h2>${title}</h2><div class="b"><span><b>${esc(job.name)}</b><small>${esc(s==='started'?job.toName:job.fromName)}</small></span><b>${cash} ل.س</b></div>
+ ${s==='done'?`<small>عمولة مسار ${Math.round(job.price*.1)} ل.س</small>`:`<div class="row">${tel(job.phone)}<a class="btn" target="_blank" href="https://maps.google.com/?q=${+target[0]},${+target[1]}">خرائط</a></div>`}
+ <div class="row"><button class="go" id="a">${label}</button>${s==='accepted'?'<button id="n">إلغاء</button>':''}</div>`);
+ $('a').onclick=()=>{if(!next)return idle();job.status=next;keep('md_job',job);update();active()};
+ $('n')&&($('n').onclick=()=>{send('ride/'+job.id,{status:'cancelled'});skip.add(job.id);idle()})}
+listen((k,id,o)=>{
+ if(k==='req'){o?open[id]={...o,id}:delete open[id];return U&&render()}
+ if(job&&id===job.id&&o?.status==='cancelled'){alert('الزبون لغى الرحلة');idle()}});
+$('me').onclick=()=>{follow=true;pos?map.setView(pos,18):alert('لسا ما تحدد موقعك')};
+map.on('dragstart zoomstart',e=>{if(e.type==='dragstart')follow=false});
+$('mn').onclick=()=>{$('map').classList.toggle('chalk')};$('mn').textContent='◐';
+login('md_user',[['name','اسمك'],['phone','رقم الموبايل'],['car','نوع السيارة ولونها'],['plate','رقم اللوحة']],u=>{U=u;sub('req/+');
+ if(job){sub('ride/'+job.id);active()}else render();
+ let last=0,first=true;gps(p=>{pos=p;mark('me',p,'car');if(follow&&(job||first))map.setView(p,first?17:map.getZoom());first=false;
+  if(job&&job.status!=='done'&&Date.now()-last>3000){last=Date.now();send('loc/'+job.id,{p},false)}},()=>alert('فعّل إذن الموقع لهالصفحة'));
+ setInterval(render,30000)});
 </script></body></html>
